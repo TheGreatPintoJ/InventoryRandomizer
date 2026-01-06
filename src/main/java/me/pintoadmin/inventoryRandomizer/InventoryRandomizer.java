@@ -2,16 +2,27 @@ package me.pintoadmin.inventoryRandomizer;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.*;
+
 public final class InventoryRandomizer extends JavaPlugin {
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
+        RandomInventoryCommand command = new RandomInventoryCommand(this);
 
+        getCommand("inventoryrandomizer").setExecutor(command);
     }
 
     @Override
-    public void onDisable() {
-        // Plugin shutdown logic
+    public void onDisable() {}
+
+    // Source - https://stackoverflow.com/a
+    // Posted by Eldelshell, modified by community. See post 'Timeline' for change history
+    // Retrieved 2026-01-06, License - CC BY-SA 3.0
+
+    public static <T extends Enum<?>> T randomEnum(Class<T> clazz){
+        int x = new Random().nextInt(clazz.getEnumConstants().length);
+        return clazz.getEnumConstants()[x];
     }
+
 }
