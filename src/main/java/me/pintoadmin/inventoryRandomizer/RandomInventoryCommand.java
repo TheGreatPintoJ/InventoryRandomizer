@@ -32,12 +32,25 @@ public class RandomInventoryCommand implements CommandExecutor {
         }
         switch(args[0]){
             case "start":
-                if(task != null) break;
+                if(task != null && !task.isCancelled()) break;
+
+                List<Player> playersList;
+                if(args.length > 1){
+                    playersList = new ArrayList<>();
+                    for(int i = 1; i < args.length; i++){
+                        if(Bukkit.getPlayer(args[i]) != null){
+                            playersList.add(Bukkit.getPlayer(args[i]));
+                        }
+                    }
+                } else {
+                    playersList = (List<Player>) Bukkit.getOnlinePlayers();
+                }
+
                 task = new BukkitRunnable() {
                     @Override
                     public void run() {
                         plugin.getLogger().info("Randomizing inventories...");
-                        for (Player player : Bukkit.getOnlinePlayers()) {
+                        for (Player player : playersList) {
                             for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
                                 ItemStack existingItem = player.getInventory().getItem(slot);
 
@@ -73,7 +86,7 @@ public class RandomInventoryCommand implements CommandExecutor {
                                         meta.getPersistentDataContainer().set(randomKey, PersistentDataType.BOOLEAN, true);
                                         existingItem.setItemMeta(meta);
                                     }
-                                    existingItem.setAmount(randomAmount);
+                                    if(existingItem.getType() != Material.AIR) existingItem.setAmount(randomAmount);
                                 }
                             }
                         }
@@ -81,10 +94,23 @@ public class RandomInventoryCommand implements CommandExecutor {
                 };
                 task.runTaskTimer(plugin, 100L, delay);
                 sender.sendMessage(ChatColor.GREEN+"Started InventoryRandomizer with delay of "+delay+" ticks");
+                sender.sendMessage(ChatColor.YELLOW+"Players: ");
+                playersList.forEach(p -> sender.sendMessage(ChatColor.YELLOW+" - "+p.getName()));
                 break;
             case "manual":
+                List<Player> manualPlayersList;
+                if(args.length > 1){
+                    manualPlayersList = new ArrayList<>();
+                    for(int i = 1; i < args.length; i++){
+                        if(Bukkit.getPlayer(args[i]) != null){
+                            manualPlayersList.add(Bukkit.getPlayer(args[i]));
+                        }
+                    }
+                } else {
+                    manualPlayersList = (List<Player>) Bukkit.getOnlinePlayers();
+                }
                 plugin.getLogger().info("Randomizing inventories...");
-                for (Player player : Bukkit.getOnlinePlayers()) {
+                for (Player player : manualPlayersList) {
                     for (int slot = 0; slot < player.getInventory().getSize(); slot++) {
                         ItemStack existingItem = player.getInventory().getItem(slot);
 
@@ -124,6 +150,8 @@ public class RandomInventoryCommand implements CommandExecutor {
                         }
                     }
                 }
+                sender.sendMessage(ChatColor.YELLOW+"Randomized players inventories: ");
+                manualPlayersList.forEach(p -> sender.sendMessage(ChatColor.YELLOW+" - "+p.getName()));
                 break;
             case "stop":
                 if(task == null) break;
