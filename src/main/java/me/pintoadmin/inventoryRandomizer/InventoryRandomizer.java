@@ -9,8 +9,10 @@ public final class InventoryRandomizer extends JavaPlugin {
     @Override
     public void onEnable() {
         RandomInventoryCommand command = new RandomInventoryCommand(this);
+        RandomInventoryCompleter completer = new RandomInventoryCompleter();
 
         getCommand("inventoryrandomizer").setExecutor(command);
+        getCommand("inventoryrandomizer").setTabCompleter(completer);
     }
 
     @Override
