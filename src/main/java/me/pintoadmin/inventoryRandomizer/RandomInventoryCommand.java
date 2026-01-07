@@ -42,7 +42,6 @@ public class RandomInventoryCommand implements CommandExecutor {
                                 ItemStack existingItem = player.getInventory().getItem(slot);
 
                                 if (existingItem != null && existingItem.getItemMeta() != null) {
-                                    //plugin.getLogger().warning(existingItem.getItemMeta().getPersistentDataContainer().getKeys().toString());
                                     if (!Boolean.TRUE.equals(existingItem.getItemMeta().getPersistentDataContainer().get(randomKey, PersistentDataType.BOOLEAN)))
                                         continue;
                                 }
@@ -90,7 +89,6 @@ public class RandomInventoryCommand implements CommandExecutor {
                         ItemStack existingItem = player.getInventory().getItem(slot);
 
                         if (existingItem != null && existingItem.getItemMeta() != null) {
-                            //plugin.getLogger().warning(existingItem.getItemMeta().getPersistentDataContainer().getKeys().toString());
                             if (!Boolean.TRUE.equals(existingItem.getItemMeta().getPersistentDataContainer().get(randomKey, PersistentDataType.BOOLEAN)))
                                 continue;
                         }
