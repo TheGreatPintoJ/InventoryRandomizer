@@ -1,5 +1,5 @@
 name: InventoryRandomizer
-version: '1.0'
+version: '1.1'
 main: me.pintoadmin.inventoryRandomizer.InventoryRandomizer
 api-version: '1.21'
 authors: [ PintoJ ]
