@@ -1,4 +1,4 @@
-package me.pintoadmin.inventoryRandomizer;
+package me.pintoadmin.randomizer;
 
 import org.bukkit.*;
 import org.bukkit.command.*;
@@ -9,17 +9,16 @@ import org.bukkit.persistence.*;
 import org.bukkit.scheduler.*;
 import org.jetbrains.annotations.*;
 
-import javax.xml.stream.events.*;
 import java.util.*;
 
 public class RandomInventoryCommand implements CommandExecutor {
-    private final InventoryRandomizer plugin;
+    private final Randomizer plugin;
     private int delay = 2400;
     private BukkitRunnable task;
 
     private final NamespacedKey randomKey;
 
-    public RandomInventoryCommand(InventoryRandomizer plugin) {
+    public RandomInventoryCommand(Randomizer plugin) {
         this.plugin = plugin;
         randomKey = new NamespacedKey(plugin, "isRandomItem");
     }
@@ -59,10 +58,10 @@ public class RandomInventoryCommand implements CommandExecutor {
                                         continue;
                                 }
 
-                                Material randomType = InventoryRandomizer.randomEnum(Material.class);
+                                Material randomType = Randomizer.randomEnum(Material.class);
                                 int attempts = 0;
                                 while (randomType.toString().contains("LEGACY") && attempts++ < 10) {
-                                    randomType = InventoryRandomizer.randomEnum(Material.class);
+                                    randomType = Randomizer.randomEnum(Material.class);
                                 }
                                 if (randomType == null) randomType = Material.AIR;
 
@@ -119,10 +118,10 @@ public class RandomInventoryCommand implements CommandExecutor {
                                 continue;
                         }
 
-                        Material randomType = InventoryRandomizer.randomEnum(Material.class);
+                        Material randomType = Randomizer.randomEnum(Material.class);
                         int attempts = 0;
                         while (randomType.toString().contains("LEGACY") && attempts++ < 10) {
-                            randomType = InventoryRandomizer.randomEnum(Material.class);
+                            randomType = Randomizer.randomEnum(Material.class);
                         }
                         if (randomType == null) randomType = Material.AIR;
 

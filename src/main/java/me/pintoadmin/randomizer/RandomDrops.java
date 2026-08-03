@@ -1,10 +1,7 @@
-package me.pintoadmin.inventoryRandomizer;
+package me.pintoadmin.randomizer;
 
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockType;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
@@ -27,8 +24,8 @@ public class RandomDrops implements Listener {
         rand = new Random();
     }
 
-    private Map<EntityType, Material> entityDrops = new HashMap<>();
-    private Map<Material, Material> blockDrops = new HashMap<>();
+    private final Map<EntityType, Material> entityDrops = new HashMap<>();
+    private final Map<Material, Material> blockDrops = new HashMap<>();
 
     @EventHandler
     public void onBlockBreak(BlockBreakEvent event){
@@ -39,7 +36,7 @@ public class RandomDrops implements Listener {
         if(staticDrops && blockDrops.containsKey(event.getBlock().getType()))
             m = blockDrops.get(event.getBlock().getType());
         else {
-            m = InventoryRandomizer.getRandomItem();
+            m = Randomizer.getRandomItem();
             blockDrops.put(event.getBlock().getType(), m);
         }
 
@@ -56,7 +53,7 @@ public class RandomDrops implements Listener {
         if(staticDrops && entityDrops.containsKey(event.getEntityType()))
             m = entityDrops.get(event.getEntityType());
         else {
-            m = InventoryRandomizer.getRandomItem();
+            m = Randomizer.getRandomItem();
             entityDrops.put(event.getEntityType(), m);
         }
 

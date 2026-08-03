@@ -1,4 +1,4 @@
-package me.pintoadmin.inventoryRandomizer;
+package me.pintoadmin.randomizer;
 
 import org.bukkit.*;
 import org.bukkit.command.*;

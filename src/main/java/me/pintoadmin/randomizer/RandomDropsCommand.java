@@ -1,4 +1,4 @@
-package me.pintoadmin.inventoryRandomizer;
+package me.pintoadmin.randomizer;
 
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -6,11 +6,8 @@ import org.bukkit.command.CommandSender;
 
 public class RandomDropsCommand implements CommandExecutor {
     private final RandomDrops randomDrops;
-    private final InventoryRandomizer plugin;
-
-    public RandomDropsCommand(RandomDrops randomDrops, InventoryRandomizer plugin) {
+    public RandomDropsCommand(RandomDrops randomDrops) {
         this.randomDrops = randomDrops;
-        this.plugin = plugin;
     }
 
     @Override
