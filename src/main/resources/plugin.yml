@@ -7,8 +7,14 @@ commands:
   inventoryrandomizer:
     usage: /ir [start|stop|delay]
     description: Manage inventoryrandomizer
-    permission: inventoryrandomizer.command
+    permission: inventoryrandomizer.command.randominventory
     aliases:
       - ir
       - ri
       - randominventory
+  randomdrops:
+    usage: /rd [static|random]
+    description: Switch random drops type
+    permission: inventoryrandomizer.command.randomdrops
+    aliases:
+      - rd
