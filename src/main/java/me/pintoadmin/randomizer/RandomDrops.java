@@ -32,7 +32,6 @@ public class RandomDrops implements Listener {
         Location loc = event.getBlock().getLocation();
         event.setDropItems(false);
         Material m;
-        getLogger().warning("Event details: "+staticDrops+":"+event.getBlock().getType()+":"+blockDrops);
         if(staticDrops && blockDrops.containsKey(event.getBlock().getType()))
             m = blockDrops.get(event.getBlock().getType());
         else {
@@ -49,7 +48,6 @@ public class RandomDrops implements Listener {
         event.getDrops().clear();
         Location loc = event.getEntity().getLocation();
         Material m;
-        getLogger().warning("Event details: "+staticDrops+":"+event.getEntityType()+":"+entityDrops);
         if(staticDrops && entityDrops.containsKey(event.getEntityType()))
             m = entityDrops.get(event.getEntityType());
         else {
